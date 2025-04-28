@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\WebApiLab.BLL\WebApiLab.Bll.csproj" />
+    <ProjectReference Include="..\WebApiLab.ServiceDefaults\WebApiLab.ServiceDefaults.csproj" />
   </ItemGroup>
 
 </Project>
