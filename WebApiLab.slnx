@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="WebApiLab.BLL/WebApiLab.Bll.csproj" />
+  <Project Path="WebApiLab.DAL/WebApiLab.Dal.csproj" />
+</Solution>

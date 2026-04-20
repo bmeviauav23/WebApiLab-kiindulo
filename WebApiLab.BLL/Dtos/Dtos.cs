@@ -11,7 +11,7 @@ namespace WebApiLab.Bll.Dtos
         public int Id { get; init; }
 
         public string Name { get; init; } = null!;
-        public int UnitPrice { get; init; }
+        public decimal UnitPrice { get; init; }
         public ShipmentRegion ShipmentRegion { get; init; }
 
         public int CategoryId { get; init; }

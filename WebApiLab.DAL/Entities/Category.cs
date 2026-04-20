@@ -6,5 +6,5 @@ public class Category
 
     public required string Name { get; set; }
 
-    public ICollection<Product> Products { get; } = new List<Product>();
+    public ICollection<Product> Products { get; } = [];
 }

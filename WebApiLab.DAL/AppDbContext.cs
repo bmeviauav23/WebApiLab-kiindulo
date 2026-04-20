@@ -29,9 +29,9 @@ public class AppDbContext : DbContext
         );
 
         modelBuilder.Entity<Product>().HasData(
-            new Product() { Name = "Sör", Id = 1, UnitPrice = 50, CategoryId = 1, ShipmentRegion = ShipmentRegion.Asia },
-            new Product() { Name = "Bor", Id = 2, UnitPrice = 550, CategoryId = 1 },
-            new Product() { Name = "Tej", Id = 3, UnitPrice = 260, CategoryId = 1 },
+            new Product() { Name = "Sör", Id = 1, UnitPrice = 350, CategoryId = 1, ShipmentRegion = ShipmentRegion.Asia },
+            new Product() { Name = "Bor", Id = 2, UnitPrice = 1550, CategoryId = 1 },
+            new Product() { Name = "Tej", Id = 3, UnitPrice = 460, CategoryId = 1 },
             new Product()
             {
                 Id = 4,
@@ -55,8 +55,8 @@ public class AppDbContext : DbContext
         );
 
         modelBuilder.Entity<OrderItem>().HasData(
-            new OrderItem { Id = 1, OrderId = 1, ProductId = 1 },
-            new OrderItem { Id = 2, OrderId = 1, ProductId = 2 }
+            new OrderItem { Id = 1, Quantity = 2, UnitPrice = 300, OrderId = 1, ProductId = 1 },
+            new OrderItem { Id = 2, Quantity = 1, UnitPrice = 1550, OrderId = 1, ProductId = 2 }
         );
 
         modelBuilder.Entity<Product>()
@@ -70,7 +70,7 @@ public class AppDbContext : DbContext
                     .OnDelete(DeleteBehavior.Restrict),
                 j => j
                     .HasOne(oi => oi.Product)
-                    .WithMany(p => p.ProductOrders)
+                    .WithMany(p => p.OrderItems)
                     .HasForeignKey(oi => oi.ProductId),
                 j =>
                 {
