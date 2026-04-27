@@ -1,42 +1,50 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using WebApiLab.Bll.Interfaces;
 using WebApiLab.Bll.Dtos;
+using WebApiLab.Bll.Exceptions;
 
 namespace WebApiLab.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class ProductController(IProductService productService) : ControllerBase
+public class ProductController(IProductService productService)
+    : ControllerBase
 {
     // GET: api/<ProductController>
     [HttpGet]
-    public IEnumerable<Product> Get()
+    public async Task<IEnumerable<Product>> Get()
     {
-        return productService.GetProducts();
+        return await productService.GetProductsAsync();
     }
 
-    // GET api/<ProductController>/5
+    // GET api/product/5
     [HttpGet("{id}")]
-    public string Get(int id)
+    public async Task<Product> Get(int id)
     {
-        return "value";
+        return await productService.GetProductAsync(id);
+
     }
 
     // POST api/<ProductController>
     [HttpPost]
-    public void Post([FromBody] string value)
+    public async Task<ActionResult<Product>> Post([FromBody] NewProductRequest newProduct)
     {
+        var p = await productService.InsertProductAsync(newProduct);
+        return CreatedAtAction(nameof(Get), new { id = p.Id }, p);
     }
 
-    // PUT api/<ProductController>/5
+    // PUT api/product/5
     [HttpPut("{id}")]
-    public void Put(int id, [FromBody] string value)
+    public async Task<Product> Put(int id, [FromBody] NewProductRequest p)
     {
+        return await productService.UpdateProductAsync(id, p);
     }
 
     // DELETE api/<ProductController>/5
     [HttpDelete("{id}")]
-    public void Delete(int id)
+    public async Task<ActionResult> Delete(int id)
     {
+        await productService.DeleteProductAsync(id);
+        return NoContent();
     }
 }

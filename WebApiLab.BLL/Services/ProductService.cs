@@ -4,35 +4,49 @@ using WebApiLab.Dal;
 using WebApiLab.Bll.Dtos;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using WebApiLab.Bll.Exceptions;
 
 namespace WebApiLab.Bll.Services;
 
 public class ProductService(AppDbContext context, IMapper mapper) : IProductService
 {
-    public Product GetProduct(int productId)
+    public async Task<Product> GetProductAsync(int productId)
     {
-        throw new NotImplementedException();
-    }
-
-    public List<Product> GetProducts()
-    {
-        return context.Products
+        return await context.Products
             .ProjectTo<Product>(mapper.ConfigurationProvider)
-            .ToList();
+            .SingleOrDefaultAsync(p => p.Id == productId)
+            ?? throw new EntityNotFoundException("Nem található a termék", productId);
     }
 
-    public Product InsertProduct(Product newProduct)
+    public async Task<List<Product>> GetProductsAsync()
     {
-        throw new NotImplementedException();
+        return await context.Products
+            .ProjectTo<Product>(mapper.ConfigurationProvider)
+            .ToListAsync();
     }
 
-    public Product UpdateProduct(int productId, Product updatedProduct)
+    public async Task<Product> InsertProductAsync(NewProductRequest newProduct)
     {
-        throw new NotImplementedException();
+        var p = mapper.Map<Dal.Entities.Product>(newProduct);
+        context.Products.Add(p);
+        await context.SaveChangesAsync();
+        return await GetProductAsync(p.Id);
     }
 
-    public void DeleteProduct(int productId)
+    public async Task<Product> UpdateProductAsync(int productId, NewProductRequest updatedProduct)
     {
-        throw new NotImplementedException();
+        var p = await context.Products.SingleOrDefaultAsync(p => p.Id == productId)
+            ?? throw new EntityNotFoundException("Nem található a termék", productId);
+        mapper.Map(updatedProduct, p);
+        await context.SaveChangesAsync();
+        return await GetProductAsync(p.Id);
+    }
+
+    public async Task DeleteProductAsync(int productId)
+    {
+        var p = await context.Products.SingleOrDefaultAsync(p => p.Id == productId)
+            ?? throw new EntityNotFoundException("Nem található a termék", productId);
+        context.Remove(p);
+        await context.SaveChangesAsync();
     }
 }

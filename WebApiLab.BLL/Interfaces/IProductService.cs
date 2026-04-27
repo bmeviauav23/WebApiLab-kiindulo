@@ -4,9 +4,9 @@ namespace WebApiLab.Bll.Interfaces;
 
 public interface IProductService
 {
-    public Product GetProduct(int productId);
-    public List<Product> GetProducts();
-    public Product InsertProduct(Product newProduct);
-    public Product UpdateProduct(int productId, Product updatedProduct);
-    public void DeleteProduct(int productId);
+    public Task<Product> GetProductAsync(int productId);
+    public Task<List<Product>> GetProductsAsync();
+    public Task<Product> InsertProductAsync(NewProductRequest newProduct);
+    public Task<Product> UpdateProductAsync(int productId, NewProductRequest updatedProduct);
+    public Task DeleteProductAsync(int productId);
 }

@@ -1,6 +1,8 @@
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using WebApiLab.Bll.Dtos;
+using WebApiLab.Bll.Exceptions;
 using WebApiLab.Bll.Interfaces;
 using WebApiLab.Bll.Services;
 using WebApiLab.Dal;
@@ -22,7 +24,24 @@ builder.Services.AddAutoMapper(a =>
     a.AddProfile<MappingProfile>();
 });
 
+builder.Services.AddProblemDetails(o =>
+{
+    o.CustomizeProblemDetails = ctx =>
+    {
+        if (ctx.HttpContext.Features.Get<IExceptionHandlerFeature>()?.Error is EntityNotFoundException ex)
+        {
+            ctx.HttpContext.Response.StatusCode = StatusCodes.Status404NotFound;
+            ctx.ProblemDetails.Title = "Invalid ID";
+            ctx.ProblemDetails.Status = StatusCodes.Status404NotFound;
+            ctx.ProblemDetails.Detail = $"No product found with {ex.Id}";
+        }
+    };                  
+});
+
 var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
