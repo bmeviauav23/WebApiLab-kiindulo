@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="WebApiLab.Api/WebApiLab.Api.csproj" Id="e78e82ca-d7d3-419a-932d-4e02dd768ffd" />
   <Project Path="WebApiLab.BLL/WebApiLab.Bll.csproj" />
   <Project Path="WebApiLab.DAL/WebApiLab.Dal.csproj" />
 </Solution>
