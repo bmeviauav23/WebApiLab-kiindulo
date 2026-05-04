@@ -1,5 +1,10 @@
 <Solution>
-  <Project Path="WebApiLab.Api/WebApiLab.Api.csproj" Id="e78e82ca-d7d3-419a-932d-4e02dd768ffd" />
-  <Project Path="WebApiLab.BLL/WebApiLab.Bll.csproj" />
-  <Project Path="WebApiLab.DAL/WebApiLab.Dal.csproj" />
+  <Folder Name="/Backend/">
+    <Project Path="WebApiLab.Api/WebApiLab.Api.csproj" Id="e78e82ca-d7d3-419a-932d-4e02dd768ffd" />
+    <Project Path="WebApiLab.BLL/WebApiLab.Bll.csproj" />
+    <Project Path="WebApiLab.DAL/WebApiLab.Dal.csproj" />
+  </Folder>
+  <Folder Name="/Client/">
+    <Project Path="WebApiLab.Client/WebApiLab.Client.csproj" Id="1ede0aec-6591-4c2b-a9ef-77e2d9701730" />
+  </Folder>
 </Solution>

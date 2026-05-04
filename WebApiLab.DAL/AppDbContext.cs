@@ -25,6 +25,11 @@ public class AppDbContext : DbContext
             new Category() { Name = "Ital", Id = 1 }
         );
 
+        modelBuilder.Entity<Product>()
+            .Property(p => p.RowVersion)
+            .IsRowVersion()
+            .IsConcurrencyToken();
+
         modelBuilder.Entity<Product>().HasData(
             new Product() { Name = "Sör", Id = 1, UnitPrice = 350, CategoryId = 1, ShipmentRegion = ShipmentRegion.Asia },
             new Product() { Name = "Bor", Id = 2, UnitPrice = 1550, CategoryId = 1 },

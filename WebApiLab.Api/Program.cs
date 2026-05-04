@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
+using System.Text.Json.Serialization;
 using WebApiLab.Bll.Dtos;
 using WebApiLab.Bll.Exceptions;
 using WebApiLab.Bll.Interfaces;
@@ -9,11 +9,12 @@ using WebApiLab.Dal;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services.AddControllers()
+    .AddJsonOptions(o =>
+    {
+        o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    });
+builder.Services.AddOpenApiDocument();
 builder.Services.AddDbContext<AppDbContext>(o =>
 {
     o.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
@@ -35,7 +36,7 @@ builder.Services.AddProblemDetails(o =>
             ctx.ProblemDetails.Status = StatusCodes.Status404NotFound;
             ctx.ProblemDetails.Detail = $"No product found with {ex.Id}";
         }
-    };                  
+    };
 });
 
 var app = builder.Build();
@@ -46,8 +47,8 @@ app.UseStatusCodePages();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
-    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "v1"));
+    app.UseOpenApi();
+    app.UseSwaggerUi();
 }
 
 app.UseAuthorization();

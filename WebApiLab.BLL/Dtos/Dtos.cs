@@ -14,6 +14,7 @@ namespace WebApiLab.Bll.Dtos
         public string Name { get; init; } = null!;
         public decimal UnitPrice { get; init; }
         public ShipmentRegion ShipmentRegion { get; init; }
+        public byte[] RowVersion { get; set; }
 
         public int CategoryId { get; init; }
         public Category Category { get; init; } = null!;
@@ -28,6 +29,9 @@ namespace WebApiLab.Bll.Dtos
 
         [Range(1, int.MaxValue, ErrorMessage = "Unit price must be positive")]
         public decimal UnitPrice { get; init; }
+
+        [Required]
+        public byte[] RowVersion { get; set; }
 
         public ShipmentRegion ShipmentRegion { get; init; }
 

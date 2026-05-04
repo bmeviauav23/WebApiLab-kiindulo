@@ -132,6 +132,12 @@ namespace WebApiLab.DAL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
                     b.Property<string>("ShipmentRegion")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
