@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using WebApiLab.Api.ErrorHandling;
 using WebApiLab.Bll.Interfaces;
 using WebApiLab.Bll.Dtos;
 using WebApiLab.Bll.Exceptions;
@@ -51,6 +52,7 @@ public class ProductController(IProductService productService)
     // PUT api/product/5
     [HttpPut("{id}")]
     [ProducesResponseType<Product>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ConcurrencyProblemDetails>(StatusCodes.Status409Conflict)]
     public async Task<Product> Put(int id, [FromBody] NewProductRequest p)
     {
         return await productService.UpdateProductAsync(id, p);

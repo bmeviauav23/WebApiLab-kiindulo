@@ -38,6 +38,10 @@ public class ProductService(AppDbContext context, IMapper mapper) : IProductServ
         var p = await context.Products.SingleOrDefaultAsync(p => p.Id == productId)
             ?? throw new EntityNotFoundException("Nem található a termék", productId);
         mapper.Map(updatedProduct, p);
+        // az OriginalValue-t a kliens által ismert RowVersion-re állítjuk,
+        // különben a WHERE feltétel a frissen betöltött (mindig aktuális) értékkel egyezne,
+        // és sosem jelezne konkurenciahibát
+        context.Entry(p).Property(x => x.RowVersion).OriginalValue = updatedProduct.RowVersion;
         await context.SaveChangesAsync();
         return await GetProductAsync(p.Id);
     }

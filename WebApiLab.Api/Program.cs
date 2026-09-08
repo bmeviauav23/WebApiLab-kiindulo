@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
+using WebApiLab.Api.ErrorHandling;
 using WebApiLab.Bll.Dtos;
 using WebApiLab.Bll.Exceptions;
 using WebApiLab.Bll.Interfaces;
@@ -35,6 +36,15 @@ builder.Services.AddProblemDetails(o =>
             ctx.ProblemDetails.Title = "Invalid ID";
             ctx.ProblemDetails.Status = StatusCodes.Status404NotFound;
             ctx.ProblemDetails.Detail = $"No product found with {ex.Id}";
+        }
+        else if (ctx.HttpContext.Features.Get<IExceptionHandlerFeature>()?.Error is DbUpdateConcurrencyException concurrencyEx)
+        {
+            var concurrencyProblem = new ConcurrencyProblemDetails(concurrencyEx);
+            ctx.HttpContext.Response.StatusCode = StatusCodes.Status409Conflict;
+            // ctx.ProblemDetails cseréje (nem mutálása) nem jut el a válaszba, ezért a meglévő példányt bővítjük
+            ctx.ProblemDetails.Title = "Concurrency conflict";
+            ctx.ProblemDetails.Status = StatusCodes.Status409Conflict;
+            ctx.ProblemDetails.Extensions["conflicts"] = concurrencyProblem.Conflicts;
         }
     };
 });
