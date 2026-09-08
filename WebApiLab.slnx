@@ -7,4 +7,7 @@
   <Folder Name="/Client/">
     <Project Path="WebApiLab.Client/WebApiLab.Client.csproj" Id="1ede0aec-6591-4c2b-a9ef-77e2d9701730" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="WebApiLab.Tests/WebApiLab.Tests.csproj" />
+  </Folder>
 </Solution>

@@ -66,3 +66,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+// integrációs tesztek számára publikus belépési pont
+public partial class Program { }
